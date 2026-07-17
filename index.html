@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المرجع التفاعلي الشامل لدوال بايثون</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Cairo & Fira Code for Python blocks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- FontAwesome for beautiful icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        code, pre {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-full flex flex-col transition-colors duration-300">
+
+    <!-- Header Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="resetToLanding()">
+                <div class="bg-amber-500 text-slate-900 p-2 rounded-xl flex items-center justify-center shadow-md shadow-amber-500/20">
+                    <i class="fa-brands fa-python text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl text-slate-950 tracking-tight leading-none">مُحاكي بايثون</h1>
+                    <p class="text-xs text-slate-500 mt-1">المرجع التفاعلي الشامل للدوال</p>
+                </div>
+            </div>
+            
+            <!-- Type Selector Dropdown inside Header (Visible only when a type is active) -->
+            <div id="header-selector-container" class="hidden md:flex items-center gap-2">
+                <span class="text-xs text-slate-400 font-medium">النوع الحالي:</span>
+                <select id="header-type-selector" onchange="switchDataType(this.value)" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm py-2 px-4 rounded-xl border-none outline-none cursor-pointer transition-all">
+                    <option value="string">String (النصوص)</option>
+                    <option value="list">List (القوائم)</option>
+                    <option value="set">Set (المجموعات)</option>
+                    <option value="dict">Dictionary (القواميس)</option>
+                    <option value="tuple">Tuple (الصفوف الثابتة)</option>
+                </select>
+                <button onclick="resetToLanding()" class="text-slate-400 hover:text-amber-600 transition-colors p-2" title="العودة للرئيسية">
+                    <i class="fa-solid fa-house text-lg"></i>
+                </button>
+            </div>
+            
+            <div class="flex items-center gap-3">
+                <a href="#" onclick="showAboutModal()" class="text-slate-500 hover:text-slate-800 text-sm font-semibold transition-colors">حول الدليل</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-start">
+
+        <!-- STEP 1: Landing Page (Data Type Selection) -->
+        <div id="landing-screen" class="my-auto py-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">مستند بايثون الشامل</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-4 mb-3 leading-tight">تعلم وطبّق دوال بايثون برمجياً وتفاعلياً</h2>
+                <p class="text-slate-600 text-base sm:text-lg">اختر نوع البيانات الذي ترغب في استكشاف دواله وتجربتها بشكل مباشر مع محاكاة فورية مدهشة.</p>
+            </div>
+
+            <!-- Beautiful Modern Selection Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 max-w-6xl mx-auto">
+                
+                <!-- String Card -->
+                <div onclick="selectDataType('string')" class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-amber-400 cursor-pointer transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                        " "
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">String</h3>
+                    <p class="text-xs text-slate-400 font-medium mb-3">النصوص وسلاسل الحروف</p>
+                    <p class="text-sm text-slate-500 mb-4 line-clamp-2">دوال تعديل حالة الأحرف، البحث، القص والتقسيم، والتحقق الفوري من النصوص.</p>
+                    <div class="text-xs font-semibold text-blue-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1">
+                        استكشف 27 دالة <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- List Card -->
+                <div onclick="selectDataType('list')" class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-amber-400 cursor-pointer transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                        [ ]
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">List</h3>
+                    <p class="text-xs text-slate-400 font-medium mb-3">القوائم والمصفوفات</p>
+                    <p class="text-sm text-slate-500 mb-4 line-clamp-2">إضافة العناصر، الترتيب، العكس، الحذف، والبحث داخل القوائم المرنة.</p>
+                    <div class="text-xs font-semibold text-emerald-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1">
+                        استكشف 9 دوال <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Set Card -->
+                <div onclick="selectDataType('set')" class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-amber-400 cursor-pointer transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-purple-600 group-hover:text-white transition-all">
+                        { }
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">Set</h3>
+                    <p class="text-xs text-slate-400 font-medium mb-3">المجموعات الرياضية</p>
+                    <p class="text-sm text-slate-500 mb-4 line-clamp-2">التقاطع، الاتحاد، الفرق، الإضافة السريعة وإدارة القيم الفريدة غير المكررة.</p>
+                    <div class="text-xs font-semibold text-purple-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1">
+                        استكشف 17 دالة <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Dictionary Card -->
+                <div onclick="selectDataType('dict')" class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-amber-400 cursor-pointer transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-rose-600 group-hover:text-white transition-all">
+                        {k:v}
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">Dictionary</h3>
+                    <p class="text-xs text-slate-400 font-medium mb-3">القواميس (مفتاح وقيمة)</p>
+                    <p class="text-sm text-slate-500 mb-4 line-clamp-2">تحديث العناصر، جلب القيم بشكل آمن، إدارة المفاتيح والقيم والمسح الإجمالي.</p>
+                    <div class="text-xs font-semibold text-rose-600 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1">
+                        استكشف 7 دوال <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    </div>
+                </div>
+
+                <!-- Tuple Card -->
+                <div onclick="selectDataType('tuple')" class="group bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-xl hover:border-amber-400 cursor-pointer transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-amber-600 group-hover:text-white transition-all">
+                        ( )
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1">Tuple</h3>
+                    <p class="text-xs text-slate-400 font-medium mb-3">الصفوف غير القابلة للتعديل</p>
+                    <p class="text-sm text-slate-500 mb-4 line-clamp-2">مفهوم حماية البيانات الثابتة في بايثون ودوال عدّ وتحديد مواقع العناصر الحفظية.</p>
+                    <div class="text-xs font-semibold text-amber-700 group-hover:translate-x-[-4px] transition-transform flex items-center gap-1">
+                        استكشف الدليل <i class="fa-solid fa-arrow-left text-[10px]"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Extra helpful quote/tips -->
+            <div class="mt-16 max-w-3xl mx-auto bg-amber-50 rounded-2xl border border-amber-100 p-5 flex items-start gap-4">
+                <div class="text-amber-500 mt-1">
+                    <i class="fa-solid fa-circle-info text-xl"></i>
+                </div>
+                <div class="text-right">
+                    <h4 class="font-bold text-slate-900 text-sm mb-1">تلميحة بايثون الذكية:</h4>
+                    <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+                        تتميز لغة Python بتنوع هياكل البيانات المدمجة فيها لتلائم كافة الأغراض. النصوص كائنات غير قابلة للتغيير (Immutable)، والقوائم (Lists) تمثل مصفوفات ديناميكية مرنة، بينما المجموعات (Sets) تمنع التكرار تماماً، والقواميس توفر أسرع وصول عبر ثنائيات المفاتيح والقيم!
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEP 2: Main Interactive Guide & Sandbox Screen -->
+        <div id="interactive-screen" class="hidden flex-1 flex flex-col gap-6">
+            
+            <!-- Dynamic Navigation Bar above Workspace -->
+            <div class="flex flex-col sm:flex-row gap-4 items-center justify-between bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                <div class="flex items-center gap-3 w-full sm:w-auto">
+                    <button onclick="resetToLanding()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl transition-all" title="رجوع للرئيسية">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <div>
+                        <h2 id="active-type-title" class="text-xl font-extrabold text-slate-950">String (النصوص)</h2>
+                        <p id="active-type-desc" class="text-xs text-slate-500">مجموعه من الدوال المتطورة للتحكم بالنصوص وقصها وتعديل حالتها.</p>
+                    </div>
+                </div>
+
+                <!-- Search Input within Type -->
+                <div class="relative w-full sm:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 transform -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="method-search" oninput="filterMethods(this.value)" placeholder="ابحث عن دالة معينة..." class="w-full pl-4 pr-10 py-2 bg-slate-50 hover:bg-slate-100 focus:bg-white text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-amber-500 transition-all text-right">
+                </div>
+            </div>
+
+            <!-- Workspace: Sidebar (Method List) & Detail Area -->
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[500px]">
+                
+                <!-- Sidebar: List of Methods categorized (4 Cols) -->
+                <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200/80 shadow-sm flex flex-col overflow-hidden max-h-[600px] lg:max-h-[700px]">
+                    <div class="p-4 border-b border-slate-100 bg-slate-50/50 flex items-center justify-between">
+                        <span class="font-bold text-slate-800 text-sm">قائمة الدوال المتاحة</span>
+                        <span id="methods-count-badge" class="bg-amber-100 text-amber-800 text-xs font-bold px-2 py-0.5 rounded-full">0 دالة</span>
+                    </div>
+                    
+                    <!-- Dynamic Method Category Lists -->
+                    <div id="methods-list-container" class="flex-1 overflow-y-auto p-3 space-y-4">
+                        <!-- Content will be generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Detail Area (8 Cols) -->
+                <div class="lg:col-span-8 flex flex-col gap-6">
+                    
+                    <!-- Method Detail & Code Display Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between relative overflow-hidden">
+                        
+                        <!-- Floating category badge -->
+                        <div id="detail-category-badge" class="absolute left-6 top-6 bg-slate-100 text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-lg">
+                            الفئة
+                        </div>
+
+                        <!-- Header of Method -->
+                        <div class="mb-4">
+                            <h3 id="detail-method-name" class="text-2xl font-extrabold text-slate-900 tracking-wide mb-1">()upper</h3>
+                            <p id="detail-method-desc" class="text-slate-600 text-sm leading-relaxed max-w-xl">تحويل جميع الحروف الإنجليزية في النص إلى حروف كبيرة.</p>
+                        </div>
+
+                        <!-- Code Example Block -->
+                        <div class="mt-4">
+                            <div class="flex items-center justify-between bg-slate-900 text-slate-400 px-4 py-2.5 rounded-t-xl text-xs">
+                                <span class="font-mono flex items-center gap-2"><i class="fa-brands fa-python text-amber-500"></i> مثال الكود الفعلي</span>
+                                <button onclick="copyCode()" class="hover:text-white transition-colors flex items-center gap-1.5 active:scale-95">
+                                    <i class="fa-regular fa-copy"></i>
+                                    <span>نسخ الكود</span>
+                                </button>
+                            </div>
+                            <pre class="bg-slate-950 text-emerald-400 p-4 rounded-b-xl overflow-x-auto text-sm font-medium text-left dir-ltr shadow-inner"><code id="detail-code-block"># code
+text = "hello"
+result = text.upper()
+print(result) # Output: "HELLO"</code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Sandbox Card -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex-1 flex flex-col">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                <h4 class="font-extrabold text-slate-900 text-base">المختبر التفاعلي الحي</h4>
+                            </div>
+                            <span class="text-xs text-slate-400">جرّب الدالة فوراً ببياناتك الخاصة!</span>
+                        </div>
+
+                        <!-- Dynamic Sandbox Controls based on Selected Method -->
+                        <div id="sandbox-controls" class="space-y-4 flex-1 flex flex-col justify-between">
+                            <!-- Dynamic UI rendered by JS depending on method parameters -->
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom Alert Container -->
+    <div id="custom-alert" class="fixed bottom-6 left-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+        <i class="fa-regular fa-circle-check text-emerald-400 text-lg"></i>
+        <span id="alert-text" class="text-sm font-semibold">تم نسخ الكود بنجاح!</span>
+    </div>
+
+    <!-- About Modal -->
+    <div id="about-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100 animate-in fade-in zoom-in-95 duration-200">
+            <button onclick="hideAboutModal()" class="absolute left-4 top-4 text-slate-400 hover:text-slate-600 transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-16 h-16 mx-auto bg-amber-100 rounded-2xl text-amber-600 flex items-center justify-center text-3xl mb-4">
+                    <i class="fa-brands fa-python"></i>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900 mb-2">المرجع الشامل لدوال كود بايثون</h3>
+                <p class="text-sm text-slate-500 mb-4">تم تصميم هذا التطبيق ليكون رفيقاً أساسياً للمبرمج المبتدئ والمحترف في بايثون لتعلم واختبار سلوك الدوال البرمجية للهياكل الأساسية.</p>
+                
+                <div class="bg-slate-50 p-4 rounded-xl text-right mb-6">
+                    <h4 class="font-bold text-xs text-slate-700 uppercase mb-2">مميزات هذا المحاكي:</h4>
+                    <ul class="text-xs text-slate-600 space-y-2">
+                        <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i> يغطي كافة دوال النصوص، القوائم، المجموعات، والقواميس المذكورة بالمرجع.</li>
+                        <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i> توفير محاكي جافا سكريبت يحاكي عمل مفسر بايثون حقيقةً على متغيراتك الخاصة.</li>
+                        <li><i class="fa-solid fa-check text-emerald-500 ml-1.5"></i> نسخ سريع للأمثلة البرمجية للاستعمال المباشر في بيئة العمل الخاصة بك.</li>
+                    </ul>
+                </div>
+                
+                <button onclick="hideAboutModal()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 px-6 rounded-xl transition-all">
+                    حسنًا، دعني أبدأ!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 mt-12 py-6 text-center text-slate-400 text-xs">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="mb-2">تطبيق الويب التفاعلي الشامل لدوال بايثون &copy; 2026</p>
+            <p class="text-slate-300">مبني استناداً إلى المرجع الشامل لدوال بايثون المستقل</p>
+        </div>
+    </footer>
+
+    <!-- Comprehensive Data Structures holding PDF Content -->
+    <script>
+        const pythonData = {
+            string: {
+                title: "String (النصوص)",
+                desc: "دوال تعديل حالة الأحرف، التحقق من المحتوى، البحث والقص والملء الفوري.",
+                categories: {
+                    casing: "تغيير حالة الأحرف (String Casing)",
+                    search: "البحث والتحقق والعدّ في النصوص",
+                    trim: "دوال قص وتنظيف وتقسيم النصوص",
+                    replace: "دوال الاستبدال والدمج للنصوص",
+                    check: "دوال التحقق وشروط النصوص",
+                    align: "دوال المحاذاة وتعبئة الفراغات"
+                },
+                methods: [
+                    {
+                        name: "()upper",
+                        category: "casing",
+                        desc: "تحويل النص بالكامل إلى أحرف إنجليزية كبيرة.",
+                        syntax: "text.upper()",
+                        code: `text = "hello"\nresult = text.upper()\nprint(result) # Output: "HELLO"`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "hello python",
+                            placeholder: "اكتب النص بالإنجليزية هنا...",
+                            evaluate: (val) => val.toUpperCase()
+                        }
+                    },
+                    {
+                        name: "()lower",
+                        category: "casing",
+                        desc: "تحويل النص بالكامل إلى أحرف إنجليزية صغيرة.",
+                        syntax: "text.lower()",
+                        code: `text = "HELLO"\nresult = text.lower()\nprint(result) # Output: "hello"`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "HELLO WORLD",
+                            placeholder: "اكتب النص بالأحرف الكبيرة هنا...",
+                            evaluate: (val) => val.toLowerCase()
+                        }
+                    },
+                    {
+                        name: "()title",
+                        category: "casing",
+                        desc: "تحويل الحرف الأول من كل كلمة داخل النص إلى حرف كبير.",
+                        syntax: "text.title()",
+                        code: `text = "hello world"\nresult = text.title()\nprint(result) # Output: "Hello World"`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "welcome to python universe",
+                            placeholder: "اكتب جملة قصيرة هنا...",
+                            evaluate: (val) => val.replace(/\b\w/g, c => c.toUpperCase())
+                        }
+                    },
+                    {
+                        name: "()capitalize",
+                        category: "casing",
+                        desc: "تحويل الحرف الأول فقط من النص ككل إلى حرف كبير، وجعل الباقي حروف صغيرة.",
+                        syntax: "text.capitalize()",
+                        code: `text = "hello world"\nresult = text.capitalize()\nprint(result) # Output: "Hello world"`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "this is cool python.",
+                            placeholder: "اكتب جملة هنا...",
+                            evaluate: (val) => val.charAt(0).toUpperCase() + val.slice(1).toLowerCase()
+                        }
+                    },
+                    {
+                        name: "()swapcase",
+                        category: "casing",
+                        desc: "عكس حالة الأحرف في النص، حيث تتحول الأحرف الكبيرة إلى صغيرة والصغيرة إلى كبيرة.",
+                        syntax: "text.swapcase()",
+                        code: `text = "PyThon"\nresult = text.swapcase()\nprint(result) # Output: "pYtHoN"`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "lEaRn PyThOn",
+                            placeholder: "اكتب نصاً بحروف مدمجة...",
+                            evaluate: (val) => val.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join('')
+                        }
+                    },
+                    {
+                        name: "()find",
+                        category: "search",
+                        desc: "البحث عن موقع نص فرعي وإرجاع الفهرس الأول لبدء تواجده، أو -1 إذا لم يتم العثور عليه.",
+                        syntax: "text.find(substring)",
+                        code: `text = "python"\nposition = text.find("th")\nprint(position) # Output: 2`,
+                        sandbox: {
+                            inputType: "text-search",
+                            defaultValue: "python is fun",
+                            searchDefault: "is",
+                            searchPlaceholder: "النص المراد البحث عنه...",
+                            evaluate: (val, sub) => val.indexOf(sub)
+                        }
+                    },
+                    {
+                        name: "()index",
+                        category: "search",
+                        desc: "البحث عن موقع نص فرعي وإرجاع الفهرس. يسبب خطأ برمجي (ValueError) في بايثون إذا لم يجده.",
+                        syntax: "text.index(substring)",
+                        code: `text = "python"\nposition = text.index("th")\nprint(position) # Output: 2`,
+                        sandbox: {
+                            inputType: "text-search",
+                            defaultValue: "learn python coding",
+                            searchDefault: "py",
+                            searchPlaceholder: "ابحث عن...",
+                            evaluate: (val, sub) => {
+                                const pos = val.indexOf(sub);
+                                return pos !== -1 ? pos : "ValueError: substring not found";
+                            }
+                        }
+                    },
+                    {
+                        name: "()startswith",
+                        category: "search",
+                        desc: "فحص ما إذا كان النص يبدأ بكلمة أو مقطع معين، وترجع True أو False.",
+                        syntax: "text.startswith(prefix)",
+                        code: `text = "python"\ncheck = text.startswith("py")\nprint(check) # Output: True`,
+                        sandbox: {
+                            inputType: "text-search",
+                            defaultValue: "python web app",
+                            searchDefault: "python",
+                            searchPlaceholder: "البادئة المطلوب التحقق منها...",
+                            evaluate: (val, sub) => val.startsWith(sub) ? "True" : "False"
+                        }
+                    },
+                    {
+                        name: "()endswith",
+                        category: "search",
+                        desc: "فحص ما إذا كان النص ينتهي بكلمة أو مقطع معين، وترجع True أو False.",
+                        syntax: "text.endswith(suffix)",
+                        code: `text = "python"\ncheck = text.endswith("on")\nprint(check) # Output: True`,
+                        sandbox: {
+                            inputType: "text-search",
+                            defaultValue: "script.py",
+                            searchDefault: ".py",
+                            searchPlaceholder: "الخاتمة المطلوب التحقق منها...",
+                            evaluate: (val, sub) => val.endsWith(sub) ? "True" : "False"
+                        }
+                    },
+                    {
+                        name: "()count",
+                        category: "search",
+                        desc: "حساب عدد مرات تكرار حرف أو كلمة معينة في النص ككل.",
+                        syntax: "text.count(substring)",
+                        code: `text = "banana"\nfrequency = text.count("a")\nprint(frequency) # Output: 3`,
+                        sandbox: {
+                            inputType: "text-search",
+                            defaultValue: "banana split pie",
+                            searchDefault: "a",
+                            searchPlaceholder: "الرمز المطلوب حسابه...",
+                            evaluate: (val, sub) => {
+                                if (!sub) return 0;
+                                return (val.match(new RegExp(sub.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&'), 'g')) || []).length;
+                            }
+                        }
+                    },
+                    {
+                        name: "معامل الفحص in",
+                        category: "search",
+                        desc: "طريقة سريعة ومبسطة في لغة بايثون للتحقق من وجود كلمة أو مقطع داخل النص.",
+                        syntax: "substring in text",
+                        code: `text = "learn python"\ncheck = "python" in text\nprint(check) # Output: True`,
+                        sandbox: {
+                            inputType: "text-search",
+                            defaultValue: "easy python tutorial",
+                            searchDefault: "python",
+                            searchPlaceholder: "الكلمة المطلوب البحث عنها...",
+                            evaluate: (val, sub) => val.includes(sub) ? "True" : "False"
+                        }
+                    },
+                    {
+                        name: "()strip",
+                        category: "trim",
+                        desc: "حذف جميع المسافات الفارغة من بداية ونهاية النص.",
+                        syntax: "text.strip()",
+                        code: `text = "   python   "\nclean_text = text.strip()\nprint(clean_text) # Output: "python"`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "   مسافات فارغة   ",
+                            placeholder: "أضف مسافات قبل وبعد النص...",
+                            evaluate: (val) => `"${val.trim()}"`
+                        }
+                    },
+                    {
+                        name: "()lstrip",
+                        category: "trim",
+                        desc: "حذف المسافات الفارغة من الجانب الأيسر (البداية) فقط.",
+                        syntax: "text.lstrip()",
+                        code: `text = "   python"\nclean_text = text.lstrip()\nprint(clean_text) # Output: "python"`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "   مسافة من اليمين في العرض العربي",
+                            placeholder: "مسافات في البداية...",
+                            evaluate: (val) => `"${val.trimStart()}"`
+                        }
+                    },
+                    {
+                        name: "()rstrip",
+                        category: "trim",
+                        desc: "حذف المسافات الفارغة من الجانب الأيمن (النهاية) فقط.",
+                        syntax: "text.rstrip()",
+                        code: `text = "python   "\nclean_text = text.rstrip()\nprint(clean_text) # Output: "python"`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "مسافة من اليسار   ",
+                            placeholder: "مسافات في النهاية...",
+                            evaluate: (val) => `"${val.trimEnd()}"`
+                        }
+                    },
+                    {
+                        name: "()split",
+                        category: "trim",
+                        desc: "تقسيم النص ككل لإنتاج قائمة (List) من الكلمات عند مواضع مسافات الفراغ أو فاصل محدد.",
+                        syntax: "text.split(separator=None)",
+                        code: `text = "python is fun"\nwords_list = text.split()\nprint(words_list) # Output: ['python', 'is', 'fun']`,
+                        sandbox: {
+                            inputType: "text-search",
+                            defaultValue: "برمجة-بايثون-سهلة-وممتعة",
+                            searchDefault: "-",
+                            searchPlaceholder: "الفاصل الاختياري (مثال: -)",
+                            evaluate: (val, sub) => {
+                                const arr = sub ? val.split(sub) : val.split(/\s+/);
+                                return JSON.stringify(arr, null, 2);
+                            }
+                        }
+                    },
+                    {
+                        name: "()splitlines",
+                        category: "trim",
+                        desc: "تقسيم النص تلقائياً عند الأسطر البرمجية الجديدة (\\n) لإنتاج قائمة سطور منظمة.",
+                        syntax: "text.splitlines()",
+                        code: `text = "line1\\nline2"\nlines_list = text.splitlines()\nprint(lines_list) # Output: ['line1', 'line2']`,
+                        sandbox: {
+                            inputType: "textarea",
+                            defaultValue: "السطر الأول\nالسطر الثاني\nالسطر الثالث",
+                            placeholder: "اكتب أسطر مختلفة هنا...",
+                            evaluate: (val) => JSON.stringify(val.split(/\r?\n/), null, 2)
+                        }
+                    },
+                    {
+                        name: "()replace",
+                        category: "replace",
+                        desc: "استبدال نص فرعي أو كلمة محددة بنص بديل آخر بالكامل.",
+                        syntax: "text.replace(old, new)",
+                        code: `text = "I love Java"\nnew_text = text.replace("Java", "Python")\nprint(new_text) # Output: "I love Python"`,
+                        sandbox: {
+                            inputType: "text-replace",
+                            defaultValue: "أنا أتعلم لغة جافا لسهولتها",
+                            searchDefault: "جافا",
+                            replaceDefault: "بايثون",
+                            evaluate: (val, oldStr, newStr) => val.replaceAll(oldStr, newStr)
+                        }
+                    },
+                    {
+                        name: "()join",
+                        category: "replace",
+                        desc: "تجميع عناصر مصفوفة أو قائمة لتصبح نصاً واحداً مع تفريقها بفاصل محدد.",
+                        syntax: "separator.join(iterable)",
+                        code: `words = ["python", "is", "cool"]\nunified_text = "-".join(words)\nprint(unified_text) # Output: "python-is-cool"`,
+                        sandbox: {
+                            inputType: "list-join",
+                            defaultValue: "بايثون, لغة, رائعة",
+                            searchDefault: " * ",
+                            searchPlaceholder: "الفاصل (مثال: * أو -)",
+                            evaluate: (val, sep) => {
+                                const list = val.split(',').map(s => s.trim());
+                                return list.join(sep);
+                            }
+                        }
+                    },
+                    {
+                        name: "()isalpha",
+                        category: "check",
+                        desc: "التحقق من أن النص يحتوي على حروف هجائية فقط (بدون أرقام أو مسافات أو رموز).",
+                        syntax: "text.isalpha()",
+                        code: `text = "Python"\ncheck = text.isalpha()\nprint(check) # Output: True`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "Python",
+                            placeholder: "اكتب نصاً للاختبار...",
+                            evaluate: (val) => /^[A-Za-z\u0600-\u06FF]+$/.test(val) ? "True" : "False"
+                        }
+                    },
+                    {
+                        name: "()isdigit",
+                        category: "check",
+                        desc: "التحقق من أن النص المدخل يحتوي على أرقام عددية صحيحة فقط.",
+                        syntax: "text.isdigit()",
+                        code: `text = "12345"\ncheck = text.isdigit()\nprint(check) # Output: True`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "12345",
+                            placeholder: "اكتب أرقام أو نصوص للاختبار...",
+                            evaluate: (val) => /^\d+$/.test(val) ? "True" : "False"
+                        }
+                    },
+                    {
+                        name: "()isalnum",
+                        category: "check",
+                        desc: "التحقق من أن النص يحتوي فقط على حروف أو أرقام (أبجدي رقمي) بدون رموز خاصة.",
+                        syntax: "text.isalnum()",
+                        code: `text = "Python3"\ncheck = text.isalnum()\nprint(check) # Output: True`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "Python3",
+                            placeholder: "اختبر نصاً وأرقام...",
+                            evaluate: (val) => /^[A-Za-z0-9\u0600-\u06FF]+$/.test(val) ? "True" : "False"
+                        }
+                    },
+                    {
+                        name: "()isupper",
+                        category: "check",
+                        desc: "التحقق من أن جميع الحروف في النص المكتوب هي حروف إنجليزية كبيرة (Capital).",
+                        syntax: "text.isupper()",
+                        code: `text = "PYTHON"\ncheck = text.isupper()\nprint(check) # Output: True`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "PYTHON",
+                            placeholder: "اكتب أحرف كبيرة أو صغيرة...",
+                            evaluate: (val) => (val === val.toUpperCase() && val !== val.toLowerCase()) ? "True" : "False"
+                        }
+                    },
+                    {
+                        name: "()islower",
+                        category: "check",
+                        desc: "التحقق من أن جميع الحروف المكتوبة في النص هي حروف إنجليزية صغيرة (Small).",
+                        syntax: "text.islower()",
+                        code: `text = "python"\ncheck = text.islower()\nprint(check) # Output: True`,
+                        sandbox: {
+                            inputType: "text",
+                            defaultValue: "python",
+                            placeholder: "اكتب أحرف صغيرة أو كبيرة...",
+                            evaluate: (val) => (val === val.toLowerCase() && val !== val.toUpperCase()) ? "True" : "False"
+                        }
+                    },
+                    {
+                        name: "()center",
+                        category: "align",
+                        desc: "توسيط النص في مساحة طولية محددة وملء الجوانب الفارغة برمز حشو معين.",
+                        syntax: "text.center(width, fillchar)",
+                        code: `text = "code"\ncentered = text.center(10, "-")\nprint(centered) # Output: "---code---"`,
+                        sandbox: {
+                            inputType: "align-controls",
+                            defaultValue: "code",
+                            widthValue: 12,
+                            charValue: "-",
+                            evaluate: (val, w, char) => {
+                                const pad = char || '-';
+                                const width = parseInt(w) || val.length;
+                                if (val.length >= width) return val;
+                                const left = Math.floor((width - val.length) / 2);
+                                const right = width - val.length - left;
+                                return pad.repeat(left) + val + pad.repeat(right);
+                            }
+                        }
+                    },
+                    {
+                        name: "()ljust",
+                        category: "align",
+                        desc: "محاذاة النص لليسار وتعبئة الفراغات لليمين حتى يبلغ النص الطول المطلوب.",
+                        syntax: "text.ljust(width, fillchar)",
+                        code: `text = "code"\naligned = text.ljust(10, "*")\nprint(aligned) # Output: "code******"`,
+                        sandbox: {
+                            inputType: "align-controls",
+                            defaultValue: "code",
+                            widthValue: 10,
+                            charValue: "*",
+                            evaluate: (val, w, char) => {
+                                const pad = char || ' ';
+                                const width = parseInt(w) || val.length;
+                                return val.padEnd(width, pad);
+                            }
+                        }
+                    },
+                    {
+                        name: "()rjust",
+                        category: "align",
+                        desc: "محاذاة النص لليمين وتعبئة الفراغات لليسار برمز حشو معين.",
+                        syntax: "text.rjust(width, fillchar)",
+                        code: `text = "code"\naligned = text.rjust(10, "*")\nprint(aligned) # Output: "******code"`,
+                        sandbox: {
+                            inputType: "align-controls",
+                            defaultValue: "code",
+                            widthValue: 10,
+                            charValue: "*",
+                            evaluate: (val, w, char) => {
+                                const pad = char || ' ';
+                                const width = parseInt(w) || val.length;
+                                return val.padStart(width, pad);
+                            }
+                        }
+                    },
+                    {
+                        name: "()zfill",
+                        category: "align",
+                        desc: "تعبئة يسار النص بأصفار (0) تلقائياً حتى يصل الطول الإجمالي المطلوب للتنسيقات الرقمية.",
+                        syntax: "text.zfill(width)",
+                        code: `text = "42"\nfilled = text.zfill(5)\nprint(filled) # Output: "00042"`,
+                        sandbox: {
+                            inputType: "align-controls",
+                            defaultValue: "42",
+                            widthValue: 5,
+                            charValue: "0",
+                            evaluate: (val, w) => {
+                                const width = parseInt(w) || val.length;
+                                return val.padStart(width, '0');
+                            }
+                        }
+                    }
+                ]
+            },
+            list: {
+                title: "List (القوائم)",
+                desc: "مصفوفات بايثون الديناميكية المرنة. دوال الإضافة الفردية والإجمالية، الفرز، الحذف والمسح.",
+                categories: {
+                    modify: "تعديل وإضافة وتغيير عناصر القائمة (Modify)",
+                    search: "البحث والتحليل داخل القائمة"
+                },
+                methods: [
+                    {
+                        name: "()append",
+                        category: "modify",
+                        desc: "إضافة عنصر جديد واحد إلى نهاية القائمة تماماً.",
+                        syntax: "list.append(item)",
+                        code: `my_list = [1, 2, 3]\nmy_list.append(4)\nprint(my_list) # Output: [1, 2, 3, 4]`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "1, 2, 3",
+                            actionParam: "4",
+                            actionPlaceholder: "العنصر المضاف...",
+                            evaluate: (listStr, param) => {
+                                const list = listStr.split(',').map(s => s.trim());
+                                list.push(param);
+                                return JSON.stringify(list);
+                            }
+                        }
+                    },
+                    {
+                        name: "()extend",
+                        category: "modify",
+                        desc: "إضافة جميع عناصر قائمة أخرى بالكامل إلى نهاية القائمة الحالية المتواجدة.",
+                        syntax: "list.extend(another_list)",
+                        code: `my_list = [1, 2]\nmy_list.extend([3, 4])\nprint(my_list) # Output: [1, 2, 3, 4]`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "1, 2",
+                            actionParam: "3, 4",
+                            actionPlaceholder: "أدخل القائمة المضافة (مفصولة بفاصلة)...",
+                            evaluate: (listStr, param) => {
+                                const list = listStr.split(',').map(s => s.trim());
+                                const extension = param.split(',').map(s => s.trim());
+                                return JSON.stringify(list.concat(extension));
+                            }
+                        }
+                    },
+                    {
+                        name: "()remove",
+                        category: "modify",
+                        desc: "حذف أول عنصر في القائمة يطابق القيمة المحددة تماماً.",
+                        syntax: "list.remove(item)",
+                        code: `my_list = [10, 20, 30, 20]\nmy_list.remove(20)\nprint(my_list) # Output: [10, 30, 20]`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "10, 20, 30, 20",
+                            actionParam: "20",
+                            actionPlaceholder: "العنصر المطلوب حذفه...",
+                            evaluate: (listStr, param) => {
+                                const list = listStr.split(',').map(s => s.trim());
+                                const index = list.indexOf(param.trim());
+                                if (index > -1) {
+                                    list.splice(index, 1);
+                                    return JSON.stringify(list);
+                                }
+                                return `ValueError: ${param} not in list`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()sort",
+                        category: "modify",
+                        desc: "ترتيب عناصر القائمة تصاعدياً بشكل افتراضي، أو تنازلياً عند تمكين المعامل (reverse=True).",
+                        syntax: "list.sort(reverse=False)",
+                        code: `# تصاعدياً\nnums = [3, 1, 4, 2]\nnums.sort()\nprint(nums) # Output: [1, 2, 3, 4]\n\n# تنازلياً\nnums.sort(reverse=True)\nprint(nums) # Output: [4, 3, 2, 1]`,
+                        sandbox: {
+                            inputType: "list-toggle",
+                            defaultValue: "3, 1, 4, 2",
+                            toggleLabel: "تنازلياً (reverse=True)",
+                            evaluate: (listStr, isChecked) => {
+                                const list = listStr.split(',').map(s => s.trim()).filter(Boolean);
+                                // Check if all items are numeric
+                                const isAllNumeric = list.every(item => !isNaN(item));
+                                if (isAllNumeric) {
+                                    list.sort((a, b) => parseFloat(a) - parseFloat(b));
+                                } else {
+                                    list.sort();
+                                }
+                                if (isChecked) list.reverse();
+                                return JSON.stringify(list);
+                            }
+                        }
+                    },
+                    {
+                        name: "()reverse",
+                        category: "modify",
+                        desc: "عكس ترتيب أماكن العناصر داخل القائمة الحالية (دون عمل أي ترتيب أبجدي أو رقمي).",
+                        syntax: "list.reverse()",
+                        code: `my_list = [1, 3, 2]\nmy_list.reverse()\nprint(my_list) # Output: [2, 3, 1]`,
+                        sandbox: {
+                            inputType: "list-only",
+                            defaultValue: "1, 3, 2",
+                            evaluate: (listStr) => {
+                                const list = listStr.split(',').map(s => s.trim());
+                                list.reverse();
+                                return JSON.stringify(list);
+                            }
+                        }
+                    },
+                    {
+                        name: "()clear",
+                        category: "modify",
+                        desc: "حذف كافة العناصر المتواجدة داخل القائمة وإعادتها فارغة تماماً.",
+                        syntax: "list.clear()",
+                        code: `my_list = [1, 2, 3]\nmy_list.clear()\nprint(my_list) # Output: []`,
+                        sandbox: {
+                            inputType: "list-only",
+                            defaultValue: "1, 2, 3",
+                            evaluate: () => "[]"
+                        }
+                    },
+                    {
+                        name: "()copy",
+                        category: "modify",
+                        desc: "عمل نسخة احتياطية مستقلة ومطابقة تماماً من القائمة لحماية الأصلية من التعديلات اللاحقة.",
+                        syntax: "list.copy()",
+                        code: `original = [1, 2, 3]\ncopied = original.copy()\nprint(copied) # Output: [1, 2, 3]`,
+                        sandbox: {
+                            inputType: "list-only",
+                            defaultValue: "تفاح, برتقال, موز",
+                            evaluate: (listStr) => {
+                                const list = listStr.split(',').map(s => s.trim());
+                                return `النسخة المنسوخة: ${JSON.stringify(list)}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()count",
+                        category: "search",
+                        desc: "حساب عدد مرات تكرار قيمة برمجية معينة داخل عناصر القائمة.",
+                        syntax: "list.count(value)",
+                        code: `my_list = [1, 2, 1, 3, 1]\nprint(my_list.count(1)) # Output: 3`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "1, 2, 1, 3, 1",
+                            actionParam: "1",
+                            actionPlaceholder: "العنصر المطلوب حسابه...",
+                            evaluate: (listStr, param) => {
+                                const list = listStr.split(',').map(s => s.trim());
+                                return list.filter(item => item === param.trim()).length;
+                            }
+                        }
+                    },
+                    {
+                        name: "()index",
+                        category: "search",
+                        desc: "تحديد موقع ورقم فهرس أول عنصر في القائمة يطابق القيمة المحددة بدقة.",
+                        syntax: "list.index(value)",
+                        code: `my_list = [10, 20, 30]\nposition = my_list.index(20)\nprint(position) # Output: 1`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "10, 20, 30",
+                            actionParam: "20",
+                            actionPlaceholder: "ابحث عن عنصر...",
+                            evaluate: (listStr, param) => {
+                                const list = listStr.split(',').map(s => s.trim());
+                                const pos = list.indexOf(param.trim());
+                                return pos !== -1 ? pos : `ValueError: ${param} is not in list`;
+                            }
+                        }
+                    }
+                ]
+            },
+            set: {
+                title: "Set (المجموعات)",
+                desc: "تجمعات رياضية لبيانات متميزة تمنع التكرار تماماً وتقدم عمليات رياضية متقدمة كالتقاطع والاتحاد والفرق.",
+                categories: {
+                    modify: "عمليات التعديل والإضافة",
+                    ops: "العمليات الرياضية الكبرى (Operations)",
+                    compare: "دوال المقارنة والفحص والاحتواء"
+                },
+                methods: [
+                    {
+                        name: "()clear",
+                        category: "modify",
+                        desc: "حذف كافة العناصر من المجموعة وإرجاعها فارغة تماماً، وتُمثل في بايثون بـ ()set.",
+                        syntax: "my_set.clear()",
+                        code: `my_set = {1, 2, 3}\nmy_set.clear()\nprint(my_set) # Output: set()`,
+                        sandbox: {
+                            inputType: "list-only",
+                            defaultValue: "1, 2, 3",
+                            evaluate: () => "set()"
+                        }
+                    },
+                    {
+                        name: "()add",
+                        category: "modify",
+                        desc: "إضافة عنصر فريد جديد للمجموعة. إذا كان العنصر موجوداً بالفعل مسبقاً، فلا يتم تكراره.",
+                        syntax: "my_set.add(item)",
+                        code: `my_set = {1, 2}\nmy_set.add(3)\nprint(my_set) # Output: {1, 2, 3}`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "1, 2",
+                            actionParam: "3",
+                            actionPlaceholder: "العنصر المضاف...",
+                            evaluate: (listStr, param) => {
+                                const set = new Set(listStr.split(',').map(s => s.trim()));
+                                set.add(param.trim());
+                                return `{${Array.from(set).join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()union",
+                        category: "ops",
+                        desc: "دمج وجمع عناصر مجموعتين معاً في مجموعة واحدة خالية تماماً من أي قيم مكررة (يمكن استخدام الرمز | أيضاً).",
+                        syntax: "set1.union(set2)",
+                        code: `set1 = {1, 2}\nset2 = {3, 4}\nresult = set1.union(set2)\nprint(result) # Output: {1, 2, 3, 4}`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "1, 2",
+                            defaultValue2: "2, 3, 4",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const unionSet = new Set([...s1, ...s2]);
+                                return `{${Array.from(unionSet).sort().join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()copy",
+                        category: "modify",
+                        desc: "أخذ نسخة احتياطية مستقلة ومطابقة من المجموعة.",
+                        syntax: "my_set.copy()",
+                        code: `my_set = {1, 2}\ncopied = my_set.copy()\nprint(copied) # Output: {1, 2}`,
+                        sandbox: {
+                            inputType: "list-only",
+                            defaultValue: "أحمد, محمد",
+                            evaluate: (listStr) => {
+                                const set = new Set(listStr.split(',').map(s => s.trim()));
+                                return `{${Array.from(set).join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()remove & ()discard",
+                        category: "modify",
+                        desc: "دوال لحذف عنصر من المجموعة؛ الفارق أن ()remove تسبب خطأ برمجياً إذا كان العنصر غير موجود، بينما ()discard تحذفه بأمان دون التسبب في خطأ.",
+                        syntax: "my_set.remove(item) | my_set.discard(item)",
+                        code: `my_set = {1, 2, 3}\n\n# استخدام remove\nmy_set.remove(2) # تحذف 2 بنجاح\n\n# استخدام discard لعنصر غير موجود\nmy_set.discard(10) # لا تسبب أي خطأ برمي\nprint(my_set) # Output: {1, 3}`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "1, 2, 3",
+                            actionParam: "10",
+                            actionPlaceholder: "احذف عنصر غير موجود لتجربة discard...",
+                            evaluate: (listStr, param) => {
+                                const set = new Set(listStr.split(',').map(s => s.trim()));
+                                set.delete(param.trim());
+                                return `المجموعة الناتجة بعد discard بأمان: {${Array.from(set).join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()pop",
+                        category: "modify",
+                        desc: "حذف عنصر عشوائي تماماً من المجموعة وإرجاعه نظراً لعدم وجود فهارس للمجموعات.",
+                        syntax: "my_set.pop()",
+                        code: `my_set = {10, 20, 30}\nremoved_item = my_set.pop()\nprint(removed_item) # إرجاع عنصر عشوائي\nprint(my_set) # المتبقي في المجموعة`,
+                        sandbox: {
+                            inputType: "list-only",
+                            defaultValue: "أحمر, أخضر, أزرق",
+                            evaluate: (listStr) => {
+                                const list = listStr.split(',').map(s => s.trim()).filter(Boolean);
+                                if (list.length === 0) return "مجموعة فارغة";
+                                const randomIndex = Math.floor(Math.random() * list.length);
+                                const popped = list.splice(randomIndex, 1)[0];
+                                return `العنصر المحذوف عشوائياً: "${popped}"\nالمجموعة المتبقية: {${list.join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()update",
+                        category: "modify",
+                        desc: "تحديث وتعديل المجموعة الحالية مباشرة بإضافة عناصر من قائمة أو مجموعة أخرى إليها بالكامل.",
+                        syntax: "my_set.update(iterable)",
+                        code: `my_set = {1, 2}\nmy_set.update([2, 3, 4])\nprint(my_set) # Output: {1, 2, 3, 4}`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "1, 2",
+                            actionParam: "2, 3, 4",
+                            actionPlaceholder: "أدخل القائمة المضافة للتحديث...",
+                            evaluate: (listStr, param) => {
+                                const set = new Set(listStr.split(',').map(s => s.trim()));
+                                param.split(',').map(s => s.trim()).forEach(x => set.add(x));
+                                return `{${Array.from(set).sort().join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()difference",
+                        category: "ops",
+                        desc: "استخراج العناصر المتواجدة بالمجموعة الأولى وغير المتواجدة إطلاقاً بالمجموعة الثانية.",
+                        syntax: "set1.difference(set2)",
+                        code: `set1 = {1, 2, 3}\nset2 = {3, 4, 5}\nresult = set1.difference(set2)\nprint(result) # Output: {1, 2}`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "1, 2, 3",
+                            defaultValue2: "3, 4, 5",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const diff = new Set([...s1].filter(x => !s2.has(x)));
+                                return `{${Array.from(diff).sort().join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()difference_update",
+                        category: "ops",
+                        desc: "استخراج الفرق بين المجموعتين ولكن مع تطبيق وتثبيت التعديل وحذف العناصر من المجموعة الأولى بشكل دائم.",
+                        syntax: "set1.difference_update(set2)",
+                        code: `set1 = {1, 2, 3}\nset2 = {3, 4, 5}\nset1.difference_update(set2)\nprint(set1) # Output: {1, 2}`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "1, 2, 3",
+                            defaultValue2: "3, 4, 5",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const diff = new Set([...s1].filter(x => !s2.has(x)));
+                                return `تم تعديل المجموعة الأولى مباشرة لتصبح: {${Array.from(diff).sort().join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()intersection",
+                        category: "ops",
+                        desc: "استخراج وتحديد كافة العناصر المشتركة والمتواجدة في المجموعتين معاً.",
+                        syntax: "set1.intersection(set2)",
+                        code: `set1 = {1, 2, 3}\nset2 = {3, 4, 5}\nresult = set1.intersection(set2)\nprint(result) # Output: {3}`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "1, 2, 3",
+                            defaultValue2: "3, 4, 5",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const inter = new Set([...s1].filter(x => s2.has(x)));
+                                return `{${Array.from(inter).sort().join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()intersection_update",
+                        category: "ops",
+                        desc: "تعديل المجموعة الأولى مباشرة لتشمل فقط العناصر المشتركة والمطابقة للمجموعة الثانية وحذف باقي القيم.",
+                        syntax: "set1.intersection_update(set2)",
+                        code: `set1 = {1, 2, 3}\nset2 = {3, 4, 5}\nset1.intersection_update(set2)\nprint(set1) # Output: {3}`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "1, 2, 3",
+                            defaultValue2: "3, 4, 5",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const inter = new Set([...s1].filter(x => s2.has(x)));
+                                return `تم التحديث لتصبح المجموعة الأولى: {${Array.from(inter).sort().join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()symmetric_difference",
+                        category: "ops",
+                        desc: "تحديد كافة العناصر الفريدة المتواجدة في المجموعتين ولكن دون تضمين القيم المتطابقة أو المشتركة بينهما.",
+                        syntax: "set1.symmetric_difference(set2)",
+                        code: `set1 = {1, 2, 3}\nset2 = {3, 4, 5}\nresult = set1.symmetric_difference(set2)\nprint(result) # Output: {1, 2, 4, 5}`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "1, 2, 3",
+                            defaultValue2: "3, 4, 5",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const symDiff = new Set([
+                                    ...[...s1].filter(x => !s2.has(x)),
+                                    ...[...s2].filter(x => !s1.has(x))
+                                ]);
+                                return `{${Array.from(symDiff).sort().join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()symmetric_difference_update",
+                        category: "ops",
+                        desc: "تعديل المجموعة الأولى مباشرة وتثبيت الفرق التماثلي غير المتطابق عليها.",
+                        syntax: "set1.symmetric_difference_update(set2)",
+                        code: `set1 = {1, 2, 3}\nset2 = {3, 4, 5}\nset1.symmetric_difference_update(set2)\nprint(set1) # Output: {1, 2, 4, 5}`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "1, 2, 3",
+                            defaultValue2: "3, 4, 5",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const symDiff = new Set([
+                                    ...[...s1].filter(x => !s2.has(x)),
+                                    ...[...s2].filter(x => !s1.has(x))
+                                ]);
+                                return `المجموعة الأولى بعد التعديل الفوري: {${Array.from(symDiff).sort().join(', ')}}`;
+                            }
+                        }
+                    },
+                    {
+                        name: "()issuperset",
+                        category: "compare",
+                        desc: "فحص ما إذا كانت المجموعة الحالية تحتوي بداخلها على كافة عناصر مجموعة أخرى بالكامل (مجموعة شاملة).",
+                        syntax: "set1.issuperset(set2)",
+                        code: `set1 = {1, 2, 3, 4}\nset2 = {2, 3}\nprint(set1.issuperset(set2)) # Output: True`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "1, 2, 3, 4",
+                            defaultValue2: "2, 3",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const check = [...s2].every(x => s1.has(x));
+                                return check ? "True" : "False";
+                            }
+                        }
+                    },
+                    {
+                        name: "()issubset",
+                        category: "compare",
+                        desc: "فحص ما إذا كانت المجموعة الحالية متواجدة بالكامل كعنصر فرعي داخل مجموعة أخرى كبرى (مجموعة جزئية).",
+                        syntax: "set1.issubset(set2)",
+                        code: `set1 = {2, 3}\nset2 = {1, 2, 3, 4}\nprint(set1.issubset(set2)) # Output: True`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "2, 3",
+                            defaultValue2: "1, 2, 3, 4",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const check = [...s1].every(x => s2.has(x));
+                                return check ? "True" : "False";
+                            }
+                        }
+                    },
+                    {
+                        name: "()isdisjoint",
+                        category: "compare",
+                        desc: "التحقق من أن المجموعتين منفصلتان تماماً ولا توجد بينهما أي عناصر مشتركة على الإطلاق.",
+                        syntax: "set1.isdisjoint(set2)",
+                        code: `set1 = {1, 2}\nset2 = {3, 4}\nprint(set1.isdisjoint(set2)) # Output: True`,
+                        sandbox: {
+                            inputType: "set-op",
+                            defaultValue1: "1, 2",
+                            defaultValue2: "3, 4",
+                            evaluate: (set1Str, set2Str) => {
+                                const s1 = new Set(set1Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const s2 = new Set(set2Str.split(',').map(s => s.trim()).filter(Boolean));
+                                const overlap = [...s1].some(x => s2.has(x));
+                                return !overlap ? "True" : "False";
+                            }
+                        }
+                    }
+                ]
+            },
+            dict: {
+                title: "Dictionary (القواميس)",
+                desc: "تخزين البيانات في شكل ثنائيات (مفتاح وقيمة key-value) بأقصى سرعة ممكنة في القراءة والتعديل.",
+                categories: {
+                    modify: "تعديل وإضافة وجلب عناصر القاموس",
+                },
+                methods: [
+                    {
+                        name: "()clear",
+                        category: "modify",
+                        desc: "إزالة كافة المفاتيح والقيم من القاموس وتركه فارغاً تماماً.",
+                        syntax: "my_dict.clear()",
+                        code: `user = {"name": "Nour", "age": 16}\nuser.clear()\nprint(user) # Output: {}`,
+                        sandbox: {
+                            inputType: "dict-only",
+                            defaultValue: '{"name": "Nour", "age": 16}',
+                            evaluate: () => "{}"
+                        }
+                    },
+                    {
+                        name: "()update",
+                        category: "modify",
+                        desc: "إضافة مفاتيح وقيم جديدة، أو تحديث قيم المفاتيح المتواجدة بالفعل داخل القاموس.",
+                        syntax: "my_dict.update({key: value})",
+                        code: `user = {"name": "Nour"}\n\n# طريقة update\nuser.update({"age": 16})\n\n# أو طريقة إسناد مباشرة\nuser["age"] = 16\nprint(user) # Output: {"name": "Nour", "age": 16}`,
+                        sandbox: {
+                            inputType: "dict-update",
+                            defaultValue: '{"name": "Nour"}',
+                            actionParam: '{"age": 16, "city": "Cairo"}',
+                            evaluate: (dictStr, param) => {
+                                try {
+                                    const d = JSON.parse(dictStr);
+                                    const u = JSON.parse(param);
+                                    Object.assign(d, u);
+                                    return JSON.stringify(d, null, 2);
+                                } catch (e) {
+                                    return "خطأ: تأكد من صياغة JSON للقاموس بشكل سليم.";
+                                }
+                            }
+                        }
+                    },
+                    {
+                        name: "()copy",
+                        category: "modify",
+                        desc: "أخذ نسخة مستقلة تماماً من القاموس لعدم حدوث تعديلات متداخلة.",
+                        syntax: "my_dict.copy()",
+                        code: `user = {"name": "Nour", "age": 16}\ncopied_user = user.copy()\nprint(copied_user) # Output: {"name": "Nour", "age": 16}`,
+                        sandbox: {
+                            inputType: "dict-only",
+                            defaultValue: '{"item": "Laptop", "price": 1200}',
+                            evaluate: (str) => {
+                                try {
+                                    const d = JSON.parse(str);
+                                    return `النسخة الجديدة: ${JSON.stringify(d, null, 2)}`;
+                                } catch (e) {
+                                    return "تنسيق JSON غير صحيح";
+                                }
+                            }
+                        }
+                    },
+                    {
+                        name: "()setdefault",
+                        category: "modify",
+                        desc: "جلب قيمة مفتاح معين؛ إذا كان غير موجود يتم إدراجه تلقائياً مع قيمة افتراضية نحددها نحن.",
+                        syntax: "my_dict.setdefault(key, default_value)",
+                        code: `user = {"name": "Nour"}\nage = user.setdefault("age", 16)\nprint(user) # Output: {"name": "Nour", "age": 16}`,
+                        sandbox: {
+                            inputType: "dict-setdefault",
+                            defaultValue: '{"name": "Nour"}',
+                            keyVal: "age",
+                            defVal: "16",
+                            evaluate: (dictStr, key, def) => {
+                                try {
+                                    const d = JSON.parse(dictStr);
+                                    if (d[key] === undefined) {
+                                        d[key] = isNaN(def) ? def : parseInt(def);
+                                    }
+                                    return `القيمة المعادة: ${d[key]}\n\nالقاموس النهائي:\n${JSON.stringify(d, null, 2)}`;
+                                } catch (e) {
+                                    return "خطأ في التنسيق المكتوب.";
+                                }
+                            }
+                        }
+                    },
+                    {
+                        name: "()popitem",
+                        category: "modify",
+                        desc: "حذف وإرجاع آخر عنصر (مفتاح وقيمة) تم إضافته للقاموس على شكل صف ثنائي (Tuple).",
+                        syntax: "my_dict.popitem()",
+                        code: `user = {"name": "Nour", "age": 16}\nlast_item = user.popitem()\nprint(last_item) # Output: ('age', 16)\nprint(user) # Output: {"name": "Nour"}`,
+                        sandbox: {
+                            inputType: "dict-only",
+                            defaultValue: '{"name": "Nour", "age": 16, "role": "admin"}',
+                            evaluate: (str) => {
+                                try {
+                                    const d = JSON.parse(str);
+                                    const keys = Object.keys(d);
+                                    if (keys.length === 0) return "القاموس فارغ بالفعل!";
+                                    const lastKey = keys[keys.length - 1];
+                                    const lastVal = d[lastKey];
+                                    delete d[lastKey];
+                                    return `العنصر المزال (Tuple): ('${lastKey}', ${JSON.stringify(lastVal)})\n\nالقاموس المتبقي:\n${JSON.stringify(d, null, 2)}`;
+                                } catch (e) {
+                                    return "تنسيق القاموس غير صحيح.";
+                                }
+                            }
+                        }
+                    },
+                    {
+                        name: "()items",
+                        category: "modify",
+                        desc: "عرض جميع ثنائيات القاموس على شكل قائمة تحتوي على صفوف (Tuples) تشمل كل مفتاح وقيمته لتسهيل التكرار والمداورة.",
+                        syntax: "my_dict.items()",
+                        code: `user = {"name": "Nour", "age": 16}\nprint(user.items())\n# Output: dict_items([('name', 'Nour'), ('age', 16)])`,
+                        sandbox: {
+                            inputType: "dict-only",
+                            defaultValue: '{"brand": "Ford", "model": "Mustang", "year": 1964}',
+                            evaluate: (str) => {
+                                try {
+                                    const d = JSON.parse(str);
+                                    const entries = Object.entries(d);
+                                    return `dict_items([\n  ${entries.map(([k, v]) => `('${k}', ${JSON.stringify(v)})`).join(',\n  ')}\n])`;
+                                } catch (e) {
+                                    return "يرجى كتابة القاموس بتنسيق JSON صحيح.";
+                                }
+                            }
+                        }
+                    },
+                    {
+                        name: "()fromkeys",
+                        category: "modify",
+                        desc: "إنشاء قاموس جديد تماماً بناءً على قائمة مفاتيح وبقيمة افتراضية موحدة لكافة المفاتيح.",
+                        syntax: "dict.fromkeys(keys, default_value)",
+                        code: `keys = ("key1", "key2")\ndefault_value = "X"\nnew_dict = dict.fromkeys(keys, default_value)\nprint(new_dict) # Output: {'key1': 'X', 'key2': 'X'}`,
+                        sandbox: {
+                            inputType: "dict-fromkeys",
+                            defaultValue: "name, age, country",
+                            actionParam: "None",
+                            evaluate: (keysStr, def) => {
+                                const keys = keysStr.split(',').map(s => s.trim()).filter(Boolean);
+                                const d = {};
+                                keys.forEach(k => d[k] = def);
+                                return JSON.stringify(d, null, 2);
+                            }
+                        }
+                    }
+                ]
+            },
+            tuple: {
+                title: "Tuple (الصفوف الثابتة)",
+                desc: "صفوف بايثون الثابتة التي تُعرّف بأقواس هلالية ( ). بمجرد إنشائها لا يمكن تعديلها، وتدعم دوال أساسية وآمنة.",
+                categories: {
+                    search: "البحث والتحليل داخل الصفوف الثابتة"
+                },
+                methods: [
+                    {
+                        name: "()count",
+                        category: "search",
+                        desc: "حساب عدد مرات تكرار قيمة برمجية معينة داخل الـ Tuple.",
+                        syntax: "my_tuple.count(value)",
+                        code: `my_tuple = (1, 2, 3, 2, 4, 2)\nprint(my_tuple.count(2)) # Output: 3`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "1, 2, 3, 2, 4, 2",
+                            actionParam: "2",
+                            actionPlaceholder: "الرقم المراد حسابه...",
+                            evaluate: (listStr, param) => {
+                                const list = listStr.split(',').map(s => s.trim());
+                                return list.filter(item => item === param.trim()).length;
+                            }
+                        }
+                    },
+                    {
+                        name: "()index",
+                        category: "search",
+                        desc: "تحديد الفهرس وموقع أول ظهور لقيمة معينة داخل الـ Tuple.",
+                        syntax: "my_tuple.index(value)",
+                        code: `my_tuple = (10, 20, 30)\npos = my_tuple.index(20)\nprint(pos) # Output: 1`,
+                        sandbox: {
+                            inputType: "list-action",
+                            defaultValue: "10, 20, 30",
+                            actionParam: "20",
+                            actionPlaceholder: "ابحث عن الفهرس...",
+                            evaluate: (listStr, param) => {
+                                const list = listStr.split(',').map(s => s.trim());
+                                const pos = list.indexOf(param.trim());
+                                return pos !== -1 ? pos : `ValueError: tuple.index(x): x not in tuple`;
+                            }
+                        }
+                    }
+                ]
+            }
+        };
+
+        let activeDataType = "string";
+        let activeMethodIndex = 0;
+
+        // UI Initialization on DOM Ready
+        window.onload = function() {
+            // Setup responsive canvas size/orientation listeners if any, and start up
+            resetToLanding();
+        };
+
+        // Switch to Step 2 (Main Workspace) with selected Data Type
+        function selectDataType(type) {
+            activeDataType = type;
+            activeMethodIndex = 0;
+            
+            // Toggle view visibility
+            document.getElementById('landing-screen').classList.add('hidden');
+            document.getElementById('interactive-screen').classList.remove('hidden');
+            document.getElementById('header-selector-container').classList.remove('hidden');
+            
+            // Set header select value
+            document.getElementById('header-type-selector').value = type;
+
+            // Render details
+            renderActiveTypeDetails();
+        }
+
+        // Return to Landing Screen
+        function resetToLanding() {
+            document.getElementById('landing-screen').classList.remove('hidden');
+            document.getElementById('interactive-screen').classList.add('hidden');
+            document.getElementById('header-selector-container').classList.add('hidden');
+            document.getElementById('method-search').value = "";
+        }
+
+        // Switch data type from header dropdown
+        function switchDataType(type) {
+            selectDataType(type);
+        }
+
+        // Render Sidebar and active method details
+        function renderActiveTypeDetails() {
+            const currentData = pythonData[activeDataType];
+            
+            // Set Titles
+            document.getElementById('active-type-title').innerText = currentData.title;
+            document.getElementById('active-type-desc').innerText = currentData.desc;
+            
+            // Get filtered list of methods (based on search)
+            const searchQuery = document.getElementById('method-search').value.toLowerCase();
+            const filteredMethods = currentData.methods.filter(m => 
+                m.name.toLowerCase().includes(searchQuery) || m.desc.toLowerCase().includes(searchQuery)
+            );
+
+            // Update badge count
+            document.getElementById('methods-count-badge').innerText = `${filteredMethods.length} دالة`;
+
+            // Group methods by categories to render beautifully
+            const sidebarContainer = document.getElementById('methods-list-container');
+            sidebarContainer.innerHTML = "";
+
+            if (filteredMethods.length === 0) {
+                sidebarContainer.innerHTML = `
+                    <div class="text-center py-8 text-slate-400">
+                        <i class="fa-regular fa-face-frown text-3xl mb-2"></i>
+                        <p class="text-xs">لا توجد دوال تطابق بحثك الحالي!</p>
+                    </div>
+                `;
+                showMethodDetails(null);
+                return;
+            }
+
+            // Find current categories that have items after filtering
+            const activeCategories = {};
+            filteredMethods.forEach(method => {
+                if (!activeCategories[method.category]) {
+                    activeCategories[method.category] = [];
+                }
+                activeCategories[method.category].push(method);
+            });
+
+            // Render categories and methods
+            Object.keys(activeCategories).forEach(catKey => {
+                const categoryTitle = currentData.categories[catKey] || catKey;
+                const catSection = document.createElement('div');
+                catSection.className = "mb-4";
+                
+                // Category Header
+                catSection.innerHTML = `
+                    <h4 class="text-xs font-bold text-slate-400 tracking-wider mb-2 pr-1 uppercase flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        ${categoryTitle}
+                    </h4>
+                `;
+
+                // Methods container
+                const methodsDiv = document.createElement('div');
+                methodsDiv.className = "space-y-1";
+
+                activeCategories[catKey].forEach(method => {
+                    // Find global index
+                    const globalIdx = currentData.methods.indexOf(method);
+                    const isActive = globalIdx === activeMethodIndex;
+
+                    const btn = document.createElement('button');
+                    btn.onclick = () => selectMethod(globalIdx);
+                    btn.className = `w-full text-right px-3 py-2.5 rounded-xl text-sm font-bold transition-all duration-150 flex items-center justify-between ${
+                        isActive 
+                            ? 'bg-slate-900 text-white shadow-md shadow-slate-900/10' 
+                            : 'hover:bg-slate-100 text-slate-700'
+                    }`;
+
+                    btn.innerHTML = `
+                        <span class="font-mono">${method.name}</span>
+                        <i class="fa-solid fa-chevron-left text-[10px] opacity-40"></i>
+                    `;
+                    methodsDiv.appendChild(btn);
+                });
+
+                catSection.appendChild(methodsDiv);
+                sidebarContainer.appendChild(catSection);
+            });
+
+            // Render selected method details
+            showMethodDetails(currentData.methods[activeMethodIndex]);
+        }
+
+        // Handle search typing
+        function filterMethods() {
+            // Keep active method selection valid
+            activeMethodIndex = 0;
+            renderActiveTypeDetails();
+        }
+
+        // Change selected method
+        function selectMethod(index) {
+            activeMethodIndex = index;
+            renderActiveTypeDetails();
+        }
+
+        // Display Method details, Syntax and Code Block
+        function showMethodDetails(method) {
+            if (!method) {
+                document.getElementById('detail-method-name').innerText = "اختر دالة";
+                document.getElementById('detail-method-desc').innerText = "يرجى تحديد دالة من القائمة لعرض تفاصيلها البرمجية.";
+                document.getElementById('detail-code-block').innerText = "";
+                document.getElementById('detail-category-badge').innerText = "فارغ";
+                document.getElementById('sandbox-controls').innerHTML = "";
+                return;
+            }
+
+            const currentData = pythonData[activeDataType];
+            document.getElementById('detail-method-name').innerText = method.name;
+            document.getElementById('detail-method-desc').innerText = method.desc;
+            document.getElementById('detail-code-block').innerText = method.code;
+            
+            // Category Badge text
+            const catName = currentData.categories[method.category] || method.category;
+            document.getElementById('detail-category-badge').innerText = catName;
+
+            // Generate Interactive Sandbox Area
+            buildSandboxUI(method);
+        }
+
+        // Build Sandbox UI controls according to configuration
+        function buildSandboxUI(method) {
+            const container = document.getElementById('sandbox-controls');
+            container.innerHTML = ""; // Clear
+
+            const sandbox = method.sandbox;
+            if (!sandbox) {
+                container.innerHTML = `<p class="text-slate-400 text-xs">لا يوجد محاكي متاح لهذه الدالة.</p>`;
+                return;
+            }
+
+            // Create container layout
+            const topDiv = document.createElement('div');
+            topDiv.className = "space-y-4";
+
+            const resultDiv = document.createElement('div');
+            resultDiv.className = "bg-slate-900/5 border border-slate-100 p-4 rounded-xl flex flex-col justify-center min-h-[70px] relative";
+            resultDiv.innerHTML = `
+                <span class="absolute top-2 right-3 text-[10px] text-slate-400 font-bold uppercase">النتيجة التفاعلية الحية</span>
+                <div id="sandbox-output" class="font-mono text-sm font-semibold text-slate-900 mt-2 whitespace-pre-wrap"></div>
+            `;
+
+            // Render controls depending on input type
+            if (sandbox.inputType === "text") {
+                topDiv.innerHTML = `
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-bold text-slate-500">النص المدخل:</label>
+                        <input type="text" id="sb-input-1" value="${sandbox.defaultValue}" placeholder="${sandbox.placeholder || 'اكتب هنا...'}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium">
+                    </div>
+                `;
+            } 
+            else if (sandbox.inputType === "textarea") {
+                topDiv.innerHTML = `
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-bold text-slate-500">النص المدخل (متعدد الأسطر):</label>
+                        <textarea id="sb-input-1" rows="3" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium">${sandbox.defaultValue}</textarea>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "text-search") {
+                topDiv.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">النص الأساسي:</label>
+                            <input type="text" id="sb-input-1" value="${sandbox.defaultValue}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">الحرف / المقطع المراد البحث عنه:</label>
+                            <input type="text" id="sb-input-2" value="${sandbox.searchDefault}" placeholder="${sandbox.searchPlaceholder || 'اكتب للبحث...'}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                        </div>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "text-replace") {
+                topDiv.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">النص الأصلي:</label>
+                            <input type="text" id="sb-input-1" value="${sandbox.defaultValue}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-xs font-bold text-slate-500">النص القديم (المستبدَل):</label>
+                                <input type="text" id="sb-input-2" value="${sandbox.searchDefault}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-xs font-bold text-slate-500">النص الجديد (البديل):</label>
+                                <input type="text" id="sb-input-3" value="${sandbox.replaceDefault}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "list-join") {
+                topDiv.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">قائمة الكلمات (مفصولة بفاصلة):</label>
+                            <input type="text" id="sb-input-1" value="${sandbox.defaultValue}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">الفاصل المجمع (Separator):</label>
+                            <input type="text" id="sb-input-2" value="${sandbox.searchDefault}" placeholder="${sandbox.searchPlaceholder}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                        </div>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "align-controls") {
+                topDiv.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="flex flex-col gap-1.5 sm:col-span-1">
+                            <label class="text-xs font-bold text-slate-500">النص:</label>
+                            <input type="text" id="sb-input-1" value="${sandbox.defaultValue}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">العرض الإجمالي (Width):</label>
+                            <input type="number" id="sb-input-2" value="${sandbox.widthValue}" min="1" max="50" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">رمز الحشو (fillchar):</label>
+                            <input type="text" id="sb-input-3" value="${sandbox.charValue}" maxLength="1" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono text-center">
+                        </div>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "list-action") {
+                topDiv.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">أعضاء القائمة الحالية (مفصولة بفاصلة):</label>
+                            <input type="text" id="sb-input-1" value="${sandbox.defaultValue}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">معامل العمل والمدخل:</label>
+                            <input type="text" id="sb-input-2" value="${sandbox.actionParam}" placeholder="${sandbox.actionPlaceholder}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                        </div>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "list-toggle") {
+                topDiv.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">القائمة الحالية:</label>
+                            <input type="text" id="sb-input-1" value="${sandbox.defaultValue}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="checkbox" id="sb-input-checkbox" class="w-4 h-4 rounded border-slate-300 text-amber-500 focus:ring-amber-500">
+                            <label for="sb-input-checkbox" class="text-xs font-bold text-slate-600">${sandbox.toggleLabel}</label>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "list-only") {
+                topDiv.innerHTML = `
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-bold text-slate-500">العناصر المدخلة:</label>
+                        <input type="text" id="sb-input-1" value="${sandbox.defaultValue}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "set-op") {
+                topDiv.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">المجموعة الأولى {Set 1}:</label>
+                            <input type="text" id="sb-input-1" value="${sandbox.defaultValue1}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">المجموعة الثانية {Set 2}:</label>
+                            <input type="text" id="sb-input-2" value="${sandbox.defaultValue2}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                        </div>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "dict-only") {
+                topDiv.innerHTML = `
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-xs font-bold text-slate-500">القاموس بتنسيق JSON (مفاتيح وقيم):</label>
+                        <textarea id="sb-input-1" rows="3" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono text-left dir-ltr">${sandbox.defaultValue}</textarea>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "dict-update") {
+                topDiv.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">القاموس الأصلي (JSON):</label>
+                            <textarea id="sb-input-1" rows="3" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono text-left dir-ltr">${sandbox.defaultValue}</textarea>
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">القاموس المحدث المراد إضافته (JSON):</label>
+                            <textarea id="sb-input-2" rows="3" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono text-left dir-ltr">${sandbox.actionParam}</textarea>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "dict-setdefault") {
+                topDiv.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">القاموس الحالي (JSON):</label>
+                            <textarea id="sb-input-1" rows="2" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono text-left dir-ltr">${sandbox.defaultValue}</textarea>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-xs font-bold text-slate-500">المفتاح المستهدف (Key):</label>
+                                <input type="text" id="sb-input-2" value="${sandbox.keyVal}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                            </div>
+                            <div class="flex flex-col gap-1.5">
+                                <label class="text-xs font-bold text-slate-500">القيمة الافتراضية المرجعية:</label>
+                                <input type="text" id="sb-input-3" value="${sandbox.defVal}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            else if (sandbox.inputType === "dict-fromkeys") {
+                topDiv.innerHTML = `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">قائمة المفاتيح المقترحة (مفصولة بفاصلة):</label>
+                            <input type="text" id="sb-input-1" value="${sandbox.defaultValue}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-xs font-bold text-slate-500">القيمة الافتراضية الموحدة:</label>
+                            <input type="text" id="sb-input-2" value="${sandbox.actionParam}" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500 text-sm font-medium font-mono">
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.appendChild(topDiv);
+            container.appendChild(resultDiv);
+
+            // Setup real-time event listeners on sandbox input controls to re-evaluate instantly
+            const inputs = container.querySelectorAll('input, textarea');
+            inputs.forEach(element => {
+                const eventType = element.type === "checkbox" ? "change" : "input";
+                element.addEventListener(eventType, () => executeSandbox(sandbox));
+            });
+
+            // Run initial execution
+            executeSandbox(sandbox);
+        }
+
+        // Execute live simulation logic
+        function executeSandbox(sandbox) {
+            const outEl = document.getElementById('sandbox-output');
+            if (!outEl) return;
+
+            try {
+                let res = "";
+                
+                if (sandbox.inputType === "text" || sandbox.inputType === "textarea") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    res = sandbox.evaluate(v1);
+                } 
+                else if (sandbox.inputType === "text-search") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const v2 = document.getElementById('sb-input-2').value;
+                    res = sandbox.evaluate(v1, v2);
+                }
+                else if (sandbox.inputType === "text-replace") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const v2 = document.getElementById('sb-input-2').value;
+                    const v3 = document.getElementById('sb-input-3').value;
+                    res = sandbox.evaluate(v1, v2, v3);
+                }
+                else if (sandbox.inputType === "list-join") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const v2 = document.getElementById('sb-input-2').value;
+                    res = sandbox.evaluate(v1, v2);
+                }
+                else if (sandbox.inputType === "align-controls") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const v2 = document.getElementById('sb-input-2').value;
+                    const v3 = document.getElementById('sb-input-3') ? document.getElementById('sb-input-3').value : "";
+                    res = sandbox.evaluate(v1, v2, v3);
+                }
+                else if (sandbox.inputType === "list-action") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const v2 = document.getElementById('sb-input-2').value;
+                    res = sandbox.evaluate(v1, v2);
+                }
+                else if (sandbox.inputType === "list-toggle") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const chk = document.getElementById('sb-input-checkbox').checked;
+                    res = sandbox.evaluate(v1, chk);
+                }
+                else if (sandbox.inputType === "list-only") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    res = sandbox.evaluate(v1);
+                }
+                else if (sandbox.inputType === "set-op") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const v2 = document.getElementById('sb-input-2').value;
+                    res = sandbox.evaluate(v1, v2);
+                }
+                else if (sandbox.inputType === "dict-only") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    res = sandbox.evaluate(v1);
+                }
+                else if (sandbox.inputType === "dict-update") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const v2 = document.getElementById('sb-input-2').value;
+                    res = sandbox.evaluate(v1, v2);
+                }
+                else if (sandbox.inputType === "dict-setdefault") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const v2 = document.getElementById('sb-input-2').value;
+                    const v3 = document.getElementById('sb-input-3').value;
+                    res = sandbox.evaluate(v1, v2, v3);
+                }
+                else if (sandbox.inputType === "dict-fromkeys") {
+                    const v1 = document.getElementById('sb-input-1').value;
+                    const v2 = document.getElementById('sb-input-2').value;
+                    res = sandbox.evaluate(v1, v2);
+                }
+
+                // Show Output safely
+                if (typeof res === 'string') {
+                    outEl.innerText = res;
+                } else {
+                    outEl.innerText = JSON.stringify(res, null, 2);
+                }
+            } catch (e) {
+                outEl.innerText = `خطأ في المدخلات: ${e.message}`;
+            }
+        }
+
+        // Copy current python code block to clipboard
+        function copyCode() {
+            const codeText = document.getElementById('detail-code-block').innerText;
+            
+            // Standard cross-iframe safe copy command
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = codeText;
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("تم نسخ كود بايثون إلى الحافظة!");
+            } catch (err) {
+                console.error('فشل النسخ', err);
+            }
+            
+            document.body.removeChild(tempTextarea);
+        }
+
+        // Show elegant custom toast alerts
+        function showToast(message) {
+            const alertEl = document.getElementById('custom-alert');
+            document.getElementById('alert-text').innerText = message;
+            
+            alertEl.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            alertEl.classList.add('translate-y-0', 'opacity-100');
+            
+            setTimeout(() => {
+                alertEl.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                alertEl.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // About Modal toggles
+        function showAboutModal() {
+            document.getElementById('about-modal').classList.remove('hidden');
+            document.getElementById('about-modal').classList.add('flex');
+        }
+
+        function hideAboutModal() {
+            document.getElementById('about-modal').classList.add('hidden');
+            document.getElementById('about-modal').classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
